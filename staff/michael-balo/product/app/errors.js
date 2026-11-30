@@ -32,3 +32,11 @@ export class CredentialsError extends Error {
         this.name = 'CredentialsError'
     } // 401
 }
+
+export default {
+    ValidationError,
+    NotFoundError,
+    DatabaseError,
+    DuplicityError,
+    CredentialsError
+}

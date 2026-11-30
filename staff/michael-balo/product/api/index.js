@@ -15,7 +15,7 @@ mongoose.connect('mongodb://127.0.0.1:27017/test')
 
         server.use(cors())
 
-        //const jsonBodyParser = express.json();
+        server.use(express.json())
 
         function verifyToken(req, res, next) {
             const authHeader = req.headers.authorization
@@ -36,7 +36,6 @@ mongoose.connect('mongodb://127.0.0.1:27017/test')
         }
 
         function validateUserIdParam(req, res, next) {
-            //const userId = req.userId
 
             if (req.userId !== req.params.userId) {
                 return res.status(403).json({ success: false, message: 'Forbidden' })
@@ -44,25 +43,6 @@ mongoose.connect('mongodb://127.0.0.1:27017/test')
 
             next()
         }
-
-        // FIRST PROBE
-        // server.get('/', (req, res) => {
-        //   res.send('Hello, World!');
-        // });
-
-        // PROBE WITH PATH PARAMETERS (DETERMINISTIC)
-        // server.get('/users/:name/:age', (req, res) => {
-        //     const name = req.params.name
-        //     const age = req.params.age
-        //     res.send(`Hola, ${name}! Tú tienes ${age} años.`)
-        // });
-
-        // PROBE WITH QUERY PARAMETERS (NON-DETERMINISTIC)
-        // server.get('/users/', (req, res) => {
-        //     const name = req.query.name
-        //     const age = req.query.age
-        //     res.send(`Hola, ${name}! Tú tienes ${age} años.`)
-        // });
 
         // CREATE NEW USER (POST REQUEST)
 
@@ -248,8 +228,6 @@ mongoose.connect('mongodb://127.0.0.1:27017/test')
         })
 
         server.use(errorsHandler);
-
-        server.use(express.json())
 
         server.listen(3000, () => {
             console.log('Server is running on port 3000');

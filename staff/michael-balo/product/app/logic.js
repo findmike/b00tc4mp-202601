@@ -1,4 +1,5 @@
 import { data } from "./data.js"
+import errors, { ValidationError } from './errors.js'
 
 function getUserIdFromToken(token) {
     const payload = JSON.parse(atob(token.split('.')[1]))
@@ -8,18 +9,24 @@ function getUserIdFromToken(token) {
     return userId
 }
 
+function rebuildError(body) {
+    const ErrorClass = errors[body.error] || Error
+
+    return new ErrorClass(body.message)
+}
+
 export const logic = {
     registerUser: function (name, email, username, password, passwordRepeat) {
 
         // TODO improve input validation: solucionado con trim()
 
-        if (name.trim() === '') throw new Error('name is empty')
-        if (email.trim() === '') throw new Error('email is empty')
-        if (username.trim() === '') throw new Error('username is empty')
-        if (password.trim() === '') throw new Error('password is empty')
-        if (passwordRepeat.trim() === '') throw new Error('passwordRepeat is empty')
+        if (name.trim() === '') throw new ValidationError('name is empty')
+        if (email.trim() === '') throw new ValidationError('email is empty')
+        if (username.trim() === '') throw new ValidationError('username is empty')
+        if (password.trim() === '') throw new ValidationError('password is empty')
+        if (passwordRepeat.trim() === '') throw new ValidationError('passwordRepeat is empty')
 
-        if (password !== passwordRepeat) throw new Error('passwords do not match')
+        if (password !== passwordRepeat) throw new ValidationError('passwords do not match')
 
         //TODO llamar api para registrar usuario, utilizamos fetch para hacer la llamada a la api, y luego devolvemos una promesa
 
@@ -45,15 +52,15 @@ export const logic = {
 
                 return response.json()
                     .then(body => {
-                        throw new Error(body.message)
+                        throw rebuildError(body)
                     })
             })
     },
 
     loginUser: function (username, password) {
 
-        if (username.trim() === '') throw new Error('username is empty')
-        if (password.trim() === '') throw new Error('password is empty')
+        if (username.trim() === '') throw new ValidationError('username is empty')
+        if (password.trim() === '') throw new ValidationError('password is empty')
 
         return fetch('http://localhost:3000/users/authenticate', {
             method: 'POST',
@@ -76,7 +83,7 @@ export const logic = {
 
                 return response.json()
                     .then(body => {
-                        throw new Error(body.message)
+                        throw rebuildError(body)
                     })
             })
     },
@@ -104,7 +111,7 @@ export const logic = {
 
                 return response.json()
                     .then(body => {
-                        throw new Error(body.message)
+                        throw rebuildError(body)
                     })
             })
     },
@@ -129,7 +136,7 @@ export const logic = {
 
                 return response.json()
                     .then(body => {
-                        throw new Error(body.message)
+                        throw rebuildError(body)
                     })
             })
     },
@@ -143,7 +150,7 @@ export const logic = {
     },
 
     modifyUserName: function (name) {
-        if (name.trim() === '') throw new Error('name is empty')
+        if (name.trim() === '') throw new ValidationError('name is empty')
 
         const token = data.getToken()
         const userId = getUserIdFromToken(token)
@@ -167,14 +174,14 @@ export const logic = {
 
                 return response.json()
                     .then(body => {
-                        throw new Error(body.message)
+                        throw rebuildError(body)
                     })
             })
 
     },
 
     modifyUserEmail: function (email) {
-        if (email.trim() === '') throw new Error('email is empty')
+        if (email.trim() === '') throw new ValidationError('email is empty')
 
         const token = data.getToken()
         const userId = getUserIdFromToken(token)
@@ -197,13 +204,13 @@ export const logic = {
 
                 return response.json()
                     .then(body => {
-                        throw new Error(body.message)
+                        throw rebuildError(body)
                     })
             })
     },
 
     modifyUserUsername: function (username) {
-        if (username.trim() === '') throw new Error('username is empty')
+        if (username.trim() === '') throw new ValidationError('username is empty')
 
         const token = data.getToken()
         const userId = getUserIdFromToken(token)
@@ -226,14 +233,14 @@ export const logic = {
 
                 return response.json()
                     .then(body => {
-                        throw new Error(body.message)
+                        throw rebuildError(body)
                     })
             })
     },
 
     modifyUserPassword: function (password, newPassword, newPasswordRepeat) {
-        if (newPassword !== newPasswordRepeat) throw new Error('new passwords do not match')
-        if (newPassword.trim() === '') throw new Error('new password is empty')
+        if (newPassword !== newPasswordRepeat) throw new ValidationError('new passwords do not match')
+        if (newPassword.trim() === '') throw new ValidationError('new password is empty')
 
         const token = data.getToken()
         const userId = getUserIdFromToken(token)
@@ -258,13 +265,13 @@ export const logic = {
 
                 return response.json()
                     .then(body => {
-                        throw new Error(body.message)
+                        throw rebuildError(body)
                     })
             })
     },
 
     modifyUserAvatar: function (avatar) {
-        if (avatar.trim() === '') throw new Error('avatar is empty')
+        if (avatar.trim() === '') throw new ValidationError('avatar is empty')
 
         const token = data.getToken()
         const userId = getUserIdFromToken(token)
@@ -287,14 +294,14 @@ export const logic = {
 
                 return response.json()
                     .then(body => {
-                        throw new Error(body.message)
+                        throw rebuildError(body)
                     })
             })
     },
 
     addMemo: function (subject, body) {
-        if (subject.trim() === '') throw new Error('subject is empty')
-        if (body.trim() === '') throw new Error('body is empty')
+        if (subject.trim() === '') throw new ValidationError('subject is empty')
+        if (body.trim() === '') throw new ValidationError('body is empty')
 
         const token = data.getToken()
         const userId = getUserIdFromToken(token)
@@ -319,7 +326,7 @@ export const logic = {
 
                 return response.json()
                     .then(body => {
-                        throw new Error(body.message)
+                        throw rebuildError(body)
                     })
             })
     },
@@ -345,7 +352,7 @@ export const logic = {
 
                 return response.json()
                     .then(body => {
-                        throw new Error(body.message)
+                        throw rebuildError(body)
                     })
             })
     },
@@ -371,14 +378,14 @@ export const logic = {
 
                 return response.json()
                     .then(body => {
-                        throw new Error(body.message)
+                        throw rebuildError(body)
                     })
             })
     },
 
     modifyMemo: function (memoId, subject, body) {
-        if (subject.trim() === '') throw new Error('subject is empty')
-        if (body.trim() === '') throw new Error('body is empty')
+        if (subject.trim() === '') throw new ValidationError('subject is empty')
+        if (body.trim() === '') throw new ValidationError('body is empty')
 
         const token = data.getToken()
         const userId = getUserIdFromToken(token)
@@ -402,7 +409,7 @@ export const logic = {
 
                 return response.json()
                     .then(body => {
-                        throw new Error(body)
+                        throw rebuildError(body)
                     })
             })
     },
@@ -426,7 +433,7 @@ export const logic = {
 
                 return response.json()
                     .then(body => {
-                        throw new Error(body.message)
+                        throw rebuildError(body)
                     })
             })
     }

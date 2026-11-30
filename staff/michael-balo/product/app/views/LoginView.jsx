@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import { logic } from '../logic'
+import { CredentialsError, NotFoundError, ValidationError } from '../errors'
 
 export function LoginView({ onRegisterClicked, onUserLoggedIn }) {
 
     const [feedback, setFeedback] = useState('')
+
+    const [level, setLevel] = useState('')
 
     const handleRegisterClick = event => {
         event.preventDefault()
@@ -25,9 +28,19 @@ export function LoginView({ onRegisterClicked, onUserLoggedIn }) {
                 })
                 .catch((error) => {
                     setFeedback(error.message)
+
+                    if (error instanceof ValidationError)
+                        setLevel('warn')
+                    else if (error instanceof NotFoundError)
+                        setLevel('error')
+                    else if (error instanceof CredentialsError)
+                        setLevel('fatal')
                 })
         } catch (error) {
             setFeedback(error.message)
+
+            if (error instanceof ValidationError)
+                setLevel('warn')
         }
     }
 
@@ -50,6 +63,6 @@ export function LoginView({ onRegisterClicked, onUserLoggedIn }) {
 
         <a className="link" href="" onClick={handleRegisterClick} >Register</a>
 
-        {feedback && <p className="feedback">{feedback}</p>}
+        {feedback && <p className={level === 'warn' ? 'text-[yellow]' : level === 'error' ? 'text-[orange]' : level === 'fatal' ? 'text-[red]' : ''}>{feedback}</p>}
     </div>
 }
