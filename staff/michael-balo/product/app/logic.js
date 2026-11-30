@@ -1,5 +1,6 @@
 import { data } from "./data.js"
 import errors, { ValidationError } from './errors.js'
+// import bcrypt from 'bcryptjs'
 
 function getUserIdFromToken(token) {
     const payload = JSON.parse(atob(token.split('.')[1]))
