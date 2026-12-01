@@ -17,7 +17,7 @@ mongoose.connect('mongodb://127.0.0.1:27017/test')
 
         // PROBE 2: authenticate user fails
 
-        // logic.authenticateUser('michaelbaloII', 'password123')
+        // logic.authenticateUser('Rafita', 'Rafa111')
         //     .then((userId) => {
         //         console.log('User authenticated successfully', userId)
         //     })
@@ -70,13 +70,13 @@ mongoose.connect('mongodb://127.0.0.1:27017/test')
 
         // // PROBE 8: modify user password
 
-        // logic.modifyUserPassword('6ac7acd7cb0685e9345ebc3c', 'password123', 'NewPassword123', 'NewPassword123')
-        // .then(() => {
-        //     console.log('User password modified successfully')
-        // })
-        // .catch(error => {
-        //     console.error('Error modifying user password:', error.message)
-        // })
+        logic.modifyUserPassword('6b0ec724de4d4bb0c0c85987', 'Rafa111', 'Rafa222', 'Rafa222')
+        .then(() => {
+            console.log('User password modified successfully')
+        })
+        .catch(error => {
+            console.error('Error modifying user password:', error.message)
+        })
 
         // PROBE: modify user avatar
 
@@ -140,13 +140,13 @@ mongoose.connect('mongodb://127.0.0.1:27017/test')
 
         // PROBE 14: DELETE MEMO BY ID
 
-        logic.removeMemo('6ad0f373b839371b772b162b', '6ad8ae8a4006c00eaea71588')
-            .then(memo => {
-                console.log('Memo deleted succesfully')
-            })
-            .catch(error => {
-                console.error('Error deleting memo')
-            })
+        // logic.removeMemo('6ad0f373b839371b772b162b', '6ad8ae8a4006c00eaea71588')
+        //     .then(memo => {
+        //         console.log('Memo deleted succesfully')
+        //     })
+        //     .catch(error => {
+        //         console.error('Error deleting memo')
+        //     })
 
 /* node logic.probe.js
 Connected to MongoDB with Mongoose

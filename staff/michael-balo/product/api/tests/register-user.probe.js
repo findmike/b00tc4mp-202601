@@ -4,11 +4,11 @@ fetch('http://localhost:3000/users', {
         'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-        name: 'Lucia',
-        email: 'lucia@example.com',
-        username: 'Luuu',
-        password: 'Lucia111',
-        passwordRepeat: 'Lucia111'
+        name: 'Rafa',
+        email: 'rafa@example.com',
+        username: 'Rafita',
+        password: 'Rafa111',
+        passwordRepeat: 'Rafa111'
     })
 })
 

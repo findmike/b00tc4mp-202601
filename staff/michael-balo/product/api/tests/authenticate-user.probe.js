@@ -4,8 +4,8 @@ fetch('http://localhost:3000/users/authenticate', {
         'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-        username: 'julian123',
-        password: '333444'
+        username: 'Rafita',
+        password: 'Rafa222'
     })
 })
     .then(response => {

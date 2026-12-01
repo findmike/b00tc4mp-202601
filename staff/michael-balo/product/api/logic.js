@@ -1,5 +1,8 @@
 import { User, Memo } from './data/index.js'
 import { ValidationError, NotFoundError, DatabaseError, DuplicityError, CredentialsError } from './errors.js'
+import bcrypt from 'bcryptjs'
+
+const SALT_ROUNDS = 10
 
 export const logic = {
     registerUser: function (name, email, username, password, passwordRepeat) {
@@ -21,20 +24,23 @@ export const logic = {
                     .then(user => {
                         if (user) throw new DuplicityError('user with username already exists')
 
-                        user = {
-                            name: name,
-                            email: email,
-                            username: username,
-                            password: password
-                        }
+                        return bcrypt.hash(password, SALT_ROUNDS)
+                            .catch(error => { throw new DatabaseError('Error hashing password', { cause: error }) })
+                            .then(hashedPassword => {
+                                const user = {
+                                    name: name,
+                                    email: email,
+                                    username: username,
+                                    password: hashedPassword
+                                }
 
-                        return User.create(user)
-                            .catch(error => { throw new DatabaseError('Error inserting user', { cause: error }) })
-                            .then(() => { })
+                                return User.create(user)
+                                    .catch(error => { throw new DatabaseError('Error inserting user', { cause: error }) })
+                                    .then(() => { })
+                            })
                     })
             })
     },
-
 
     authenticateUser: function (username, password) {
         if (username.trim() === '') throw new ValidationError('username is empty')
@@ -45,12 +51,15 @@ export const logic = {
             .then(user => {
                 if (!user) throw new NotFoundError('user not found')
 
-                if (user.password !== password) throw new CredentialsError('wrong password')
+                return bcrypt.compare(password, user.password)
+                    .catch(error => { throw new DatabaseError('Error comparing passwords', { cause: error }) })
+                    .then(match => {
+                        if (!match) throw new CredentialsError('wrong password')
 
-                return user.id
+                        return user.id
+                    })
             })
     },
-
 
     getUserName: function (userId) {
         if (userId.trim() === '') throw new ValidationError('userId is empty')
@@ -138,11 +147,19 @@ export const logic = {
             .then(user => {
                 if (!user) throw new NotFoundError('user not found')
 
-                if (user.password !== password) throw new ValidationError('wrong password')
+                return bcrypt.compare(password, user.password)
+                    .catch(error => { throw new DatabaseError('Error comparing passwords', { cause: error }) })
+                    .then(match => {
+                        if (!match) throw new CredentialsError('wrong password')
 
-                return User.findByIdAndUpdate(userId, { password: newPassword })
-                    .catch(error => { throw new DatabaseError('Error updating user password', { cause: error }) })
-                    .then(() => { })
+                        return bcrypt.hash(newPassword, SALT_ROUNDS)
+                            .catch(error => { throw new DatabaseError('Error hashing new password', { cause: error }) })
+                            .then(newPasswordHashed => {
+                                return User.findByIdAndUpdate(userId, { password: newPasswordHashed })
+                                    .catch(error => { throw new DatabaseError('Error updating user password', { cause: error }) })
+                                    .then(() => { })
+                            })
+                    })
             })
     },
 

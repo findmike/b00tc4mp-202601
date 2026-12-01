@@ -1,12 +1,13 @@
-fetch('http://localhost:3000/users/6ac7b3afa07d8849e0a4c71c/password', {
+fetch('http://localhost:3000/users/6b0ec724de4d4bb0c0c85987/password', {
     method: 'PATCH',
     headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBlYzcyNGRlNGQ0YmIwYzBjODU5ODciLCJpYXQiOjE3OTYxMzE0OTUsImV4cCI6MTc5NjEzNTA5NX0.2eW7j-rhS_G7zKmjKRj1WQvBiM_tMOuiKBdSLte1bTI'
     },
     body: JSON.stringify({
-        password: '333444',
-        newPassword: 'Pinocho111',
-        newPasswordRepeat: 'Pinocho111'
+        password: 'Rafa222',
+        newPassword: 'Rafa333',
+        newPasswordRepeat: 'Rafa333'
     })
 })
     .then(response => {
