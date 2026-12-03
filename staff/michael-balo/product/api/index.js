@@ -4,7 +4,7 @@ import mongoose from 'mongoose'
 import jwt from 'jsonwebtoken'
 import { errorsHandler } from './errorsHandler.js'
 
-import { logic } from './logic.js'
+import { logic } from './logic/index.js'
 
 const secretKey = 'my_secret_key';
 

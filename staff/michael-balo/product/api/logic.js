@@ -134,7 +134,6 @@ export const logic = {
             })
     },
 
-
     modifyUserPassword: function (userId, password, newPassword, newPasswordRepeat) {
 
         if (password.trim() === '') throw new ValidationError('password is empty')
@@ -163,7 +162,6 @@ export const logic = {
             })
     },
 
-
     modifyUserAvatar: function (userId, avatar) {
         if (userId.trim() === '') throw new ValidationError('userId is empty')
         if (avatar.trim() === '') throw new ValidationError('avatar is empty')
@@ -179,7 +177,6 @@ export const logic = {
             })
     },
 
-
     removeUser: function (userId, password) {
         if (userId.trim() === '') throw new ValidationError('userId is empty')
         if (password.trim() === '') throw new ValidationError('password is empty')
@@ -189,14 +186,16 @@ export const logic = {
             .then(user => {
                 if (!user) throw new NotFoundError('user not found')
 
-                if (user.password !== password) throw new ValidationError('wrong password')
-
-                return User.findByIdAndDelete(userId)
-                    .catch(error => { throw new DatabaseError('Error deleting user', { cause: error }) })
-                    .then(() => { })
+                return bcrypt.compare(password, user.password)
+                    .catch(error => { throw new DatabaseError('Error comparing passwords', { cause: error }) })
+                    .then(match => {
+                        if (!match) throw new CredentialsError('wrong password')
+                        return User.findByIdAndDelete(userId)
+                            .catch(error => { throw new DatabaseError('Error deleting user', { cause: error }) })
+                            .then(() => { })
+                    })
             })
     },
-
 
     addMemo: function (userId, subject, body) {
         if (userId.trim() === '') throw new ValidationError('userId is empty')
@@ -276,7 +275,6 @@ export const logic = {
                     })
             })
     },
-
 
     removeMemo: function (userId, memoId) {
         if (userId.trim() === '') throw new ValidationError('userId is empty')
