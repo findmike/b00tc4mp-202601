@@ -34,13 +34,6 @@ mongoose.connect('mongodb://127.0.0.1:27017/test')
 
         server.use(express.json())
 
-        // MIDDLEWARES: lo dejo comentado para que lo veas, pero entiendo que importándo ambos arriba,
-        //  y pasándoselos a cada endpoint que los necesite estas dos lineas no me hacen falta
-
-        // server.use('/users/:userId', verifyTokenMiddleware)
-
-        // server.use('/users/:userId', validateUserIdParamMiddleware)
-
         // CREATE NEW USER (POST REQUEST)
         server.post('/users', registerUserMiddleware);
 

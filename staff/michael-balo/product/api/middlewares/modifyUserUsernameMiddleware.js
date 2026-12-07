@@ -1,4 +1,4 @@
-import { logic } from './logic/index.js'
+import { logic } from '../logic/index.js'
 
 export const modifyUserUsernameMiddleware = (req, res, next) => {
     const newUsername = req.body.username
