@@ -25,7 +25,6 @@ mongoose.connect('mongodb://127.0.0.1:27017/test')
         //         console.error('Error authenticating user:', error.message)
         //     })
 
-
         // // // PROBE 4.1: get logged in user name succeeds
         // const userName = logic.getUserName('6ac7acd7cb0685e9345ebc3c')
         // .then((name) => {
@@ -34,8 +33,6 @@ mongoose.connect('mongodb://127.0.0.1:27017/test')
         // .catch(error => {
         //     console.error('Error getting logged in user name:', error.message)
         // })
-
-
 
         // PROBE 5: modify user name
 

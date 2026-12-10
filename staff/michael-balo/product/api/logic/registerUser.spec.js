@@ -15,13 +15,13 @@ describe('registerUser', () => {
     })
 
     it('should register a new user', () => {
-        const name = 'John Doe'
-        const email = 'john.doe@example.com'
-        const username = 'johndoe'
-        const password = 'password123'
-        const confirmPassword = 'password123'
+        const name = 'Mike Balo'
+        const email = 'mikebalo@example.com'
+        const username = 'mikebalo'
+        const password = '111222333'
+        const passwordRepeat = '111222333'
 
-        return logic.registerUser(name, email, username, password, confirmPassword)
+        return logic.registerUser(name, email, username, password, passwordRepeat)
             .then(() => {
                 // Add assertions here to verify the user was registered correctly
                 return User.findOne({ email: email })

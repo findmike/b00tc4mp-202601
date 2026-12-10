@@ -1,5 +1,5 @@
 import { User } from '../data/index.js'
-import { ValidationError, DatabaseError, NotFoundError } from '../errors.js'
+import { ValidationError, DatabaseError, NotFoundError, CredentialsError } from '../errors.js'
 import bcrypt from 'bcryptjs'
 
 export const removeUser = function (userId, password) {

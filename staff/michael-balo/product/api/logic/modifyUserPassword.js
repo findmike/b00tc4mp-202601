@@ -5,6 +5,7 @@ import bcrypt from 'bcryptjs'
 const SALT_ROUNDS = 10
 
 export const modifyUserPassword = function (userId, password, newPassword, newPasswordRepeat) {
+    if (userId.trim() === '') throw new ValidationError('userId is empty')
     if (password.trim() === '') throw new ValidationError('password is empty')
     if (newPassword.trim() === '') throw new ValidationError('new password is empty')
     if (newPasswordRepeat.trim() === '') throw new ValidationError('new password repeat is empty')

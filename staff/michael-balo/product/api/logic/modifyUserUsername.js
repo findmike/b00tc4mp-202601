@@ -1,5 +1,5 @@
 import { User } from '../data/index.js'
-import { ValidationError, DatabaseError, NotFoundError } from '../errors.js'
+import { ValidationError, DatabaseError, NotFoundError, DuplicityError } from '../errors.js'
 
 export const modifyUserUsername = function (userId, username) {
     if (userId.trim() === '') throw new ValidationError('userId is empty')
@@ -11,7 +11,12 @@ export const modifyUserUsername = function (userId, username) {
             if (!user) throw new NotFoundError('user not found')
 
             return User.findByIdAndUpdate(userId, { username: username })
-                .catch(error => { throw new DatabaseError('Error updating user username', { cause: error }) })
-                .then(() => { })
+                .catch(error => {
+                    if (error.code === 11000) {
+                        throw new DuplicityError('username already exists')
+                    }
+
+                    throw new DatabaseError('Error updating user username', { cause: error })
+                })
         })
 }
