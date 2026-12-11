@@ -53,10 +53,11 @@ describe('getMemos', () => {
     it('should fail if userId is empty', () => {
         try {
             logic.getMemos('')
-            throw new Error('Expected getMemos to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected getMemos to fail')
     })
 
     it('should fail if user does not exist', () => {

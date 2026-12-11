@@ -44,10 +44,11 @@ describe('authenticateUser', () => {
     it('should fail if username is empty', () => {
         try {
             logic.authenticateUser('', 'password123')
-            throw new Error('Expected authentication to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected authentication to fail')
     })
 
     // it('should fail if password is empty', () => {
@@ -63,10 +64,11 @@ describe('authenticateUser', () => {
     it('should fail if password is empty', () => {
         try {
             logic.authenticateUser('johndoe', '')
-            throw new Error('Expected authentication to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected authentication to fail')
     })
 
     it('should fail if user does not exist', () => {

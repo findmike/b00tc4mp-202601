@@ -40,19 +40,21 @@ describe('modifyUserUsername', () => {
     it('should fail if userId is empty', () => {
         try {
             logic.modifyUserUsername('', 'newUsername')
-            throw new Error('Expected modifyUserUsername to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected modifyUserUsername to fail')
     })
 
     it('should fail if username is empty', () => {
         try {
             logic.modifyUserUsername('someUserId', '')
-            throw new Error('Expected modifyUserUsername to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected modifyUserUsername to fail')
     })
 
     it('should fail if user does not exist', () => {

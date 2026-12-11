@@ -49,10 +49,11 @@ describe('removeMemo', () => {
     it('should fail if userId is empty', () => {
         try {
             logic.removeMemo('', 'someMemoId')
-            throw new Error('Expected removeMemo to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected removeMemo to fail')
     })
 
     it('should fail if user does not exist', () => {

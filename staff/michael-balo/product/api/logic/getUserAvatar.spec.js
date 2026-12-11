@@ -39,10 +39,11 @@ describe('getUserAvatar', () => {
     it('should fail if userId is empty', () => {
         try {
             logic.getUserAvatar('')
-            throw new Error('Expected getUserAvatar to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected getUserAvatar to fail')
     })
 
     it('should fail if user does not exist', () => {

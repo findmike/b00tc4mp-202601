@@ -51,10 +51,11 @@ describe('getMemo', () => {
     it('should fail if userId is empty', () => {
         try {
             logic.getMemo('', 'someMemoId')
-            throw new Error('Expected getMemo to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected getMemo to fail')
     })
 
     it('should fail if user does not exist', () => {

@@ -55,37 +55,41 @@ describe('modifyMemo', () => {
     it('should fail if userId is empty', () => {
         try {
             logic.modifyMemo('', 'someMemoId', 'Subject', 'Body')
-            throw new Error('Expected modifyMemo to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected modifyMemo to fail')
     })
 
     it('should fail if memoId is empty', () => {
         try {
             logic.modifyMemo('someUserId', '', 'Subject', 'Body')
-            throw new Error('Expected modifyMemo to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected modifyMemo to fail')
     })
 
     it('should fail if subject is empty', () => {
         try {
             logic.modifyMemo('someUserId', 'someMemoId', '', 'Body')
-            throw new Error('Expected modifyMemo to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected modifyMemo to fail')
     })
 
     it('should fail if body is empty', () => {
         try {
             logic.modifyMemo('someUserId', 'someMemoId', 'Subject', '')
-            throw new Error('Expected modifyMemo to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected modifyMemo to fail')
     })
 
     it('should fail if user does not exist', () => {

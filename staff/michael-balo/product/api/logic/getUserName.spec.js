@@ -34,10 +34,11 @@ describe('getUserName', () => {
     it('should fail if userId is empty', () => {
         try {
             logic.getUserName('')
-            throw new Error('Expected getUserName to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected getUserName to fail')
     })
 
     it('should fail if user does not exist', () => {

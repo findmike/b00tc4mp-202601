@@ -45,28 +45,31 @@ describe('addMemo', () => {
     it('should fail if userId is empty', () => {
         try {
             logic.addMemo('', 'My first memo', 'Memo content')
-            throw new Error('Expected addMemo to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected addMemo to fail')
     })
 
     it('should fail if subject is empty', () => {
         try {
             logic.addMemo('123456789', '', 'Memo content')
-            throw new Error('Expected addMemo to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected addMemo to fail')
     })
 
     it('should fail if body is empty', () => {
         try {
             logic.addMemo('123456789', 'My first memo', '')
-            throw new Error('Expected addMemo to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected addMemo to fail')
     })
 
     after(() => {

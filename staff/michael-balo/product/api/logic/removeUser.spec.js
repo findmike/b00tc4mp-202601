@@ -37,19 +37,21 @@ describe('removeUser', () => {
     it('should fail if userId is empty', () => {
         try {
             logic.removeUser('', 'password123')
-            throw new Error('Expected removeUser to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected removeUser to fail')
     })
 
     it('should fail if password is empty', () => {
         try {
             logic.removeUser('someUserId', '')
-            throw new Error('Expected removeUser to fail')
         } catch (error) {
             expect(error).to.have.property('name', 'ValidationError')
+            return
         }
+        throw new Error('Expected removeUser to fail')
     })
 
     it('should fail if user does not exist', () => {
