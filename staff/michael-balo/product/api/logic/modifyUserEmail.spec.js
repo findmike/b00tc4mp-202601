@@ -4,7 +4,11 @@ import mongoose from 'mongoose'
 import { User } from '../data/index.js'
 
 describe('modifyUserEmail', () => {
-    beforeEach(() => {  
+    before(() => {
+        return mongoose.connect('mongodb://127.0.0.1:27017/test')
+    })
+
+    beforeEach(() => {
         return User.deleteMany({})
     })
 

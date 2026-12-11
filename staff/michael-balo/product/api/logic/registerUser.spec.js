@@ -34,6 +34,104 @@ describe('registerUser', () => {
             })
     })
 
+    it('should fail if name is empty', () => {
+        try {
+            logic.registerUser('', 'mikebalo@example.com', 'mikebalo', '111222333', '111222333')
+        } catch (error) {
+            expect(error).to.have.property('name', 'ValidationError')
+            return
+        }
+        throw new Error('Expected registerUser to fail')
+    })
+
+    it('should fail if email is empty', () => {
+        try {
+            logic.registerUser('Mike Balo', '', 'mikebalo', '111222333', '111222333')
+        } catch (error) {
+            expect(error).to.have.property('name', 'ValidationError')
+            return
+        }
+        throw new Error('Expected registerUser to fail')
+    })
+
+    it('should fail if username is empty', () => {
+        try {
+            logic.registerUser('Mike Balo', 'mikebalo@example.com', '', '111222333', '111222333')
+        } catch (error) {
+            expect(error).to.have.property('name', 'ValidationError')
+            return
+        }
+        throw new Error('Expected registerUser to fail')
+    })
+
+    it('should fail if password is empty', () => {
+        try {
+            logic.registerUser('Mike Balo', 'mikebalo@example.com', 'mikebalo', '', '111222333')
+        } catch (error) {
+            expect(error).to.have.property('name', 'ValidationError')
+            return
+        }
+        throw new Error('Expected registerUser to fail')
+    })
+
+    it('should fail if passwordRepeat is empty', () => {
+        try {
+            logic.registerUser('Mike Balo', 'mikebalo@example.com', 'mikebalo', '111222333', '')
+        } catch (error) {
+            expect(error).to.have.property('name', 'ValidationError')
+            return
+        }
+        throw new Error('Expected registerUser to fail')
+    })
+
+    it('should fail if passwords do not match', () => {
+        try {
+            logic.registerUser('Mike Balo', 'mikebalo@example.com', 'mikebalo', '111222333', 'differentPassword')
+        } catch (error) {
+            expect(error).to.have.property('name', 'ValidationError')
+            return
+        }
+        throw new Error('Expected registerUser to fail')
+    })
+
+    it('should fail if email already exists', () => {
+        const name = 'Mike Balo'
+        const email = 'mikebalo@example.com'
+        const username = 'mikebalo'
+        const password = '111222333'
+        const passwordRepeat = '111222333'
+
+        return logic.registerUser(name, email, username, password, passwordRepeat)
+            .then(() => {
+                return logic.registerUser('Another User', email, 'anotheruser', password, passwordRepeat)
+                    .then(() => {
+                        throw new Error('Expected registerUser to fail')
+                    })
+                    .catch(error => {
+                        expect(error).to.have.property('name', 'DuplicityError')
+                    })
+            })
+    })
+
+    it('should fail if username already exists', () => {
+        const name = 'Mike Balo'
+        const email = 'mikebalo@example.com'
+        const username = 'mikebalo'
+        const password = '111222333'
+        const passwordRepeat = '111222333'
+
+        return logic.registerUser(name, email, username, password, passwordRepeat)
+            .then(() => {
+                return logic.registerUser('Another User', 'another@example.com', username, password, passwordRepeat)
+                    .then(() => {
+                        throw new Error('Expected registerUser to fail')
+                    })
+                    .catch(error => {
+                        expect(error).to.have.property('name', 'DuplicityError')
+                    })
+            })
+    })
+
     after(() => {
         return mongoose.disconnect()
     })
