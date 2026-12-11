@@ -2,6 +2,7 @@ import { expect } from 'chai'
 import { logic } from './index.js'
 import mongoose from 'mongoose'
 import { User } from '../data/index.js'
+import { ValidationError } from '../errors.js'
 
 describe('authenticateUser', () => {
     before(() => {
@@ -31,44 +32,12 @@ describe('authenticateUser', () => {
             })
     })
 
-    // it('should fail if username is empty', () => {
-    //     return logic.authenticateUser('', 'password123')
-    //         .then(() => {
-    //             throw new Error('Expected authentication to fail')
-    //         })
-    //         .catch(error => {
-    //             expect(error).to.have.property('name', 'ValidationError')
-    //         })
-    // })
-
     it('should fail if username is empty', () => {
-        try {
-            logic.authenticateUser('', 'password123')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected authentication to fail')
+        expect(() => logic.authenticateUser('', 'password123')).to.throw(ValidationError, 'username is empty')
     })
 
-    // it('should fail if password is empty', () => {
-    //     return logic.authenticateUser('johndoe', '')
-    //         .then(() => {
-    //             throw new Error('Expected authentication to fail')
-    //         })
-    //         .catch(error => {
-    //             expect(error).to.have.property('name', 'ValidationError')
-    //         })
-    // })
-
     it('should fail if password is empty', () => {
-        try {
-            logic.authenticateUser('johndoe', '')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected authentication to fail')
+        expect(() => logic.authenticateUser('johndoe', '')).to.throw(ValidationError, 'password is empty')
     })
 
     it('should fail if user does not exist', () => {

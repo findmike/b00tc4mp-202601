@@ -2,6 +2,7 @@ import { expect } from 'chai'
 import { logic } from './index.js'
 import mongoose from 'mongoose'
 import { User, Memo } from '../data/index.js'
+import { ValidationError } from '../errors.js'
 
 describe('removeMemo', () => {
     before(() => {
@@ -47,13 +48,7 @@ describe('removeMemo', () => {
     })
 
     it('should fail if userId is empty', () => {
-        try {
-            logic.removeMemo('', 'someMemoId')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected removeMemo to fail')
+        expect(() => logic.removeMemo('', 'someMemoId')).to.throw(ValidationError, 'userId is empty')
     })
 
     it('should fail if user does not exist', () => {

@@ -2,6 +2,7 @@ import { expect } from 'chai'
 import { logic } from './index.js'
 import mongoose from 'mongoose'
 import { User } from '../data/index.js'
+import { ValidationError } from '../errors.js'
 
 describe('removeUser', () => {
     before(() => {
@@ -35,23 +36,11 @@ describe('removeUser', () => {
     })
 
     it('should fail if userId is empty', () => {
-        try {
-            logic.removeUser('', 'password123')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected removeUser to fail')
+        expect(() => logic.removeUser('', 'password123')).to.throw(ValidationError, 'userId is empty')
     })
 
     it('should fail if password is empty', () => {
-        try {
-            logic.removeUser('someUserId', '')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected removeUser to fail')
+        expect(() => logic.removeUser('someUserId', '')).to.throw(ValidationError, 'password is empty')
     })
 
     it('should fail if user does not exist', () => {

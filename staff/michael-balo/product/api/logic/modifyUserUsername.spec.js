@@ -2,6 +2,7 @@ import { expect } from 'chai'
 import { logic } from './index.js'
 import mongoose from 'mongoose'
 import { User } from '../data/index.js'
+import { ValidationError } from '../errors.js'
 
 describe('modifyUserUsername', () => {
     before(() => {
@@ -38,23 +39,11 @@ describe('modifyUserUsername', () => {
     })
 
     it('should fail if userId is empty', () => {
-        try {
-            logic.modifyUserUsername('', 'newUsername')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected modifyUserUsername to fail')
+        expect(() => logic.modifyUserUsername('', 'newUsername')).to.throw(ValidationError, 'userId is empty')
     })
 
     it('should fail if username is empty', () => {
-        try {
-            logic.modifyUserUsername('someUserId', '')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected modifyUserUsername to fail')
+        expect(() => logic.modifyUserUsername('someUserId', '')).to.throw(ValidationError, 'username is empty')
     })
 
     it('should fail if user does not exist', () => {

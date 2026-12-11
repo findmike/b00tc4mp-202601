@@ -2,6 +2,7 @@ import { expect } from 'chai'
 import { logic } from './index.js'
 import mongoose from 'mongoose'
 import { User } from '../data/index.js'
+import { ValidationError } from '../errors.js'
 
 describe('registerUser', () => {
     before(() => {
@@ -35,63 +36,27 @@ describe('registerUser', () => {
     })
 
     it('should fail if name is empty', () => {
-        try {
-            logic.registerUser('', 'mikebalo@example.com', 'mikebalo', '111222333', '111222333')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected registerUser to fail')
+        expect(() => logic.registerUser('', 'mikebalo@example.com', 'mikebalo', '111222333', '111222333')).to.throw(ValidationError, 'name is empty')
     })
 
     it('should fail if email is empty', () => {
-        try {
-            logic.registerUser('Mike Balo', '', 'mikebalo', '111222333', '111222333')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected registerUser to fail')
+        expect(() => logic.registerUser('Mike Balo', '', 'mikebalo', '111222333', '111222333')).to.throw(ValidationError, 'email is empty')
     })
 
     it('should fail if username is empty', () => {
-        try {
-            logic.registerUser('Mike Balo', 'mikebalo@example.com', '', '111222333', '111222333')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected registerUser to fail')
+        expect(() => logic.registerUser('Mike Balo', 'mikebalo@example.com', '', '111222333', '111222333')).to.throw(ValidationError, 'username is empty')
     })
 
     it('should fail if password is empty', () => {
-        try {
-            logic.registerUser('Mike Balo', 'mikebalo@example.com', 'mikebalo', '', '111222333')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected registerUser to fail')
+        expect(() => logic.registerUser('Mike Balo', 'mikebalo@example.com', 'mikebalo', '', '111222333')).to.throw(ValidationError, 'password is empty')
     })
 
     it('should fail if passwordRepeat is empty', () => {
-        try {
-            logic.registerUser('Mike Balo', 'mikebalo@example.com', 'mikebalo', '111222333', '')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected registerUser to fail')
+        expect(() => logic.registerUser('Mike Balo', 'mikebalo@example.com', 'mikebalo', '111222333', '')).to.throw(ValidationError, 'passwordRepeat is empty')
     })
 
     it('should fail if passwords do not match', () => {
-        try {
-            logic.registerUser('Mike Balo', 'mikebalo@example.com', 'mikebalo', '111222333', 'differentPassword')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected registerUser to fail')
+        expect(() => logic.registerUser('Mike Balo', 'mikebalo@example.com', 'mikebalo', '111222333', 'differentPassword')).to.throw(ValidationError, 'passwords do not match')
     })
 
     it('should fail if email already exists', () => {

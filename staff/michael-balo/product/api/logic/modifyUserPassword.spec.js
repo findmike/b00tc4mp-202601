@@ -2,6 +2,7 @@ import { expect } from 'chai'
 import { logic } from './index.js'
 import mongoose from 'mongoose'
 import { User } from '../data/index.js'
+import { ValidationError } from '../errors.js'
 
 describe('modifyUserPassword', () => {
     before(() => {
@@ -43,53 +44,23 @@ describe('modifyUserPassword', () => {
     })
 
     it('should fail if userId is empty', () => {
-        try {
-            logic.modifyUserPassword('', 'password123', 'newPassword123', 'newPassword123')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected modifyUserPassword to fail')
+        expect(() => logic.modifyUserPassword('', 'password123', 'newPassword123', 'newPassword123')).to.throw(ValidationError, 'userId is empty')
     })
 
     it('should fail if password is empty', () => {
-        try {
-            logic.modifyUserPassword('someUserId', '', 'newPassword123', 'newPassword123')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected modifyUserPassword to fail')
+        expect(() => logic.modifyUserPassword('someUserId', '', 'newPassword123', 'newPassword123')).to.throw(ValidationError, 'password is empty')
     })
 
     it('should fail if newPassword is empty', () => {
-        try {
-            logic.modifyUserPassword('someUserId', 'password123', '', 'newPassword123')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected modifyUserPassword to fail')
+        expect(() => logic.modifyUserPassword('someUserId', 'password123', '', 'newPassword123')).to.throw(ValidationError, 'new password is empty')
     })
 
     it('should fail if newPasswordRepeat is empty', () => {
-        try {
-            logic.modifyUserPassword('someUserId', 'password123', 'newPassword123', '')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected modifyUserPassword to fail')
+        expect(() => logic.modifyUserPassword('someUserId', 'password123', 'newPassword123', '')).to.throw(ValidationError, 'new password repeat is empty')
     })
 
     it('should fail if new passwords do not match', () => {
-        try {
-            logic.modifyUserPassword('someUserId', 'password123', 'newPassword123', 'differentPassword')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected modifyUserPassword to fail')
+        expect(() => logic.modifyUserPassword('someUserId', 'password123', 'newPassword123', 'differentPassword')).to.throw(ValidationError, 'new passwords do not match')
     })
 
     it('should fail if user does not exist', () => {

@@ -2,6 +2,7 @@ import { expect } from 'chai'
 import { logic } from './index.js'
 import mongoose from 'mongoose'
 import { User, Memo } from '../data/index.js'
+import { ValidationError } from '../errors.js'
 
 describe('getMemo', () => {
     before(() => {
@@ -49,13 +50,7 @@ describe('getMemo', () => {
     })
 
     it('should fail if userId is empty', () => {
-        try {
-            logic.getMemo('', 'someMemoId')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected getMemo to fail')
+        expect(() => logic.getMemo('', 'someMemoId')).to.throw(ValidationError, 'userId is empty')
     })
 
     it('should fail if user does not exist', () => {

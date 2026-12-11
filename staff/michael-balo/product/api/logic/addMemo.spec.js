@@ -2,6 +2,7 @@ import { expect } from 'chai'
 import { logic } from './index.js'
 import mongoose from 'mongoose'
 import { User, Memo } from '../data/index.js'
+import { ValidationError } from '../errors.js'
 
 describe('addMemo', () => {
     before(() => {
@@ -43,33 +44,15 @@ describe('addMemo', () => {
     })
 
     it('should fail if userId is empty', () => {
-        try {
-            logic.addMemo('', 'My first memo', 'Memo content')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected addMemo to fail')
+        expect(() => logic.addMemo('', 'My first memo', 'Memo content')).to.throw(ValidationError, 'userId is empty')
     })
 
     it('should fail if subject is empty', () => {
-        try {
-            logic.addMemo('123456789', '', 'Memo content')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected addMemo to fail')
+        expect(() => logic.addMemo('123456789', '', 'Memo content')).to.throw(ValidationError, 'subject is empty')
     })
 
     it('should fail if body is empty', () => {
-        try {
-            logic.addMemo('123456789', 'My first memo', '')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected addMemo to fail')
+        expect(() => logic.addMemo('123456789', 'My first memo', '')).to.throw(ValidationError, 'body is empty')
     })
 
     after(() => {

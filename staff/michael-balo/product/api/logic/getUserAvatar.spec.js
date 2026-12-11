@@ -2,6 +2,7 @@ import { expect } from 'chai'
 import { logic } from './index.js'
 import mongoose from 'mongoose'
 import { User } from '../data/index.js'
+import { ValidationError } from '../errors.js'
 
 describe('getUserAvatar', () => {
     before(() => {
@@ -37,13 +38,7 @@ describe('getUserAvatar', () => {
     })
 
     it('should fail if userId is empty', () => {
-        try {
-            logic.getUserAvatar('')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected getUserAvatar to fail')
+        expect(() => logic.getUserAvatar('')).to.throw(ValidationError, 'userId is empty')
     })
 
     it('should fail if user does not exist', () => {

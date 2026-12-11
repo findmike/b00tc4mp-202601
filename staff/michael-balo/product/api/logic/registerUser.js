@@ -5,8 +5,13 @@ import bcrypt from 'bcryptjs'
 const SALT_ROUNDS = 10
 
 export const registerUser = function (name, email, username, password, passwordRepeat) {
+    if (typeof name !== 'string') throw new ValidationError('name is not a string')
     if (name.trim() === '') throw new ValidationError('name is empty')
+    if (typeof email !== 'string') throw new ValidationError('email is not a string')
     if (email.trim() === '') throw new ValidationError('email is empty')
+    // TODO validate email format with regex
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!emailRegex.test(email)) throw new ValidationError('email format is invalid')
     if (username.trim() === '') throw new ValidationError('username is empty')
     if (password.trim() === '') throw new ValidationError('password is empty')
     if (passwordRepeat.trim() === '') throw new ValidationError('passwordRepeat is empty')

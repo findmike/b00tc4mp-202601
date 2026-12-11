@@ -2,6 +2,7 @@ import { expect } from 'chai'
 import { logic } from './index.js'
 import mongoose from 'mongoose'
 import { User, Memo } from '../data/index.js'
+import { ValidationError } from '../errors.js'
 
 describe('modifyMemo', () => {
     before(() => {
@@ -53,43 +54,19 @@ describe('modifyMemo', () => {
     })
 
     it('should fail if userId is empty', () => {
-        try {
-            logic.modifyMemo('', 'someMemoId', 'Subject', 'Body')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected modifyMemo to fail')
+        expect(() => logic.modifyMemo('', 'someMemoId', 'Subject', 'Body')).to.throw(ValidationError, 'userId is empty')
     })
 
     it('should fail if memoId is empty', () => {
-        try {
-            logic.modifyMemo('someUserId', '', 'Subject', 'Body')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected modifyMemo to fail')
+        expect(() => logic.modifyMemo('someUserId', '', 'Subject', 'Body')).to.throw(ValidationError, 'memoId is empty')
     })
 
     it('should fail if subject is empty', () => {
-        try {
-            logic.modifyMemo('someUserId', 'someMemoId', '', 'Body')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected modifyMemo to fail')
+        expect(() => logic.modifyMemo('someUserId', 'someMemoId', '', 'Body')).to.throw(ValidationError, 'subject is empty')
     })
 
     it('should fail if body is empty', () => {
-        try {
-            logic.modifyMemo('someUserId', 'someMemoId', 'Subject', '')
-        } catch (error) {
-            expect(error).to.have.property('name', 'ValidationError')
-            return
-        }
-        throw new Error('Expected modifyMemo to fail')
+        expect(() => logic.modifyMemo('someUserId', 'someMemoId', 'Subject', '')).to.throw(ValidationError, 'body is empty')
     })
 
     it('should fail if user does not exist', () => {
